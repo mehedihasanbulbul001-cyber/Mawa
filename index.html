@@ -1,19 +1,36 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>For Mawa 💘</title>
+<title>For Mawa💘</title>
 <style>
 body{
 text-align:center;
 font-family:'Arial', sans-serif;
-background: linear-gradient(135deg,#ffccd5,#ffc2d1,#ffb3c6);
+background: #ffccd5; /* Fallback color just in case */
 overflow:hidden;
+margin: 0;
+padding: 0;
+}
+
+/* THIS IS THE NEW MAGIC FOR FULL SCREEN GIFS */
+#main-image, #result img {
+position: absolute;
+top: 0;
+left: 0;
+width: 100vw;
+height: 100vh;
+object-fit: cover; /* Makes sure the GIF covers the whole screen without stretching weirdly */
+z-index: -1; /* Puts the GIF in the background behind everything else */
 }
 
 h1{
-margin-top:50px;
+margin-top:100px;
 font-size:38px;
-color:#d6336c;
+color: white; /* Changed to white to pop against the busy background */
+text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.8); /* Added a strong shadow so it's always readable */
+transition: 0.3s;
+position: relative;
+z-index: 1;
 }
 
 button{
@@ -24,6 +41,9 @@ border:none;
 border-radius:12px;
 cursor:pointer;
 transition:0.2s;
+position: relative;
+z-index: 1;
+box-shadow: 2px 2px 10px rgba(0,0,0,0.5); /* Helps buttons stand out */
 }
 
 #yes{
@@ -41,16 +61,11 @@ color:white;
 position:absolute;
 }
 
-img{
-width:300px;
-margin-top:20px;
-border-radius:15px;
-}
-
 .heart, .popup-text {
 position:absolute;
 animation:float 5s linear forwards;
 pointer-events: none;
+z-index: 2; /* Keeps emojis floating above everything */
 }
 
 .heart {
@@ -61,8 +76,8 @@ font-size: 22px;
 .popup-text {
 font-weight: bold;
 font-size: 28px;
-color: #d6336c;
-text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+color: white;
+text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
 }
 
 @keyframes float{
@@ -80,11 +95,9 @@ opacity: 0;
 
 <body>
 
-<h1>Mawa... 💕<br>Will You Be My Valentine?</h1>
-
 <img id="main-image" src="https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUyMmticjRvdW95Yzh0MGhxcmhpbXJ3bnoxNzMycjAwbjJsODk1ZXR4bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MqbZjCY1ghSAo/giphy.gif">
 
-<br>
+<h1 id="main-heading">Mawa... 💕<br><span id="question">Will You Be My Valentine?</span></h1>
 
 <button id="yes">Yes 💖</button>
 <button id="no">No 😈</button>
@@ -97,9 +110,9 @@ let noButton = document.getElementById("no");
 let yesButton = document.getElementById("yes");
 let result = document.getElementById("result");
 let mainImage = document.getElementById("main-image");
+let mainHeading = document.getElementById("main-heading");
 let attempts = 0;
 
-// Updated phrases to only include Yay and celebration emojis
 const yayPhrases = ["Yayyy! 🎉", "yay! 🥳", "Yayyy!", "🎉", "🥳", "YAYYY! 🎉🥳"];
 
 noButton.addEventListener("mouseover", function() {
@@ -113,7 +126,10 @@ noButton.style.top = y + "px";
 result.innerHTML = "<img src='https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyZndjYmpsMGU4MXQ4cWlzOTZqNXg1azZ6bWdwYXR1ZGVrbjc1dXM0ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/eKrgVyZ7zLvJrgZNZn/giphy.gif'>";
 noButton.style.display = "none";
 mainImage.style.display = "none";
-createNoEmojis(); // Triggers the 🫩 emojis when No disappears
+
+mainHeading.innerHTML = "Mawa... 💕<br><span style='font-size: 48px; color: white;'>NOT HAPPENING</span>";
+
+createNoEmojis();
 }
 });
 
@@ -122,6 +138,9 @@ result.innerHTML = "<img src='https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUy
 mainImage.style.display = "none";
 yesButton.style.display = "none";
 noButton.style.display = "none";
+
+mainHeading.innerHTML = "sreoshy... 💕<br><span style='font-size: 48px; color: white;'>Happy valentine day baby</span>";
+
 createHearts();
 createPopups();
 });
