@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Mawa 💘</title>
+<style>
+body{
+text-align:center;
+font-family:'Arial', sans-serif;
+background: linear-gradient(135deg,#ffccd5,#ffc2d1,#ffb3c6);
+overflow:hidden;
+}
+
+h1{
+margin-top:50px;
+font-size:38px;
+color:#d6336c;
+}
+
+button{
+padding:15px 35px;
+font-size:20px;
+margin:20px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+transition:0.2s;
+}
+
+#yes{
+background:#ff4d6d;
+color:white;
+}
+
+#yes:hover{
+transform:scale(1.1);
+}
+
+#no{
+background:#222;
+color:white;
+position:absolute;
+}
+
+img{
+width:300px;
+margin-top:20px;
+border-radius:15px;
+}
+
+.heart, .popup-text {
+position:absolute;
+animation:float 5s linear forwards;
+pointer-events: none;
+}
+
+.heart {
+color:#ff4d6d;
+font-size: 22px;
+}
+
+.popup-text {
+font-weight: bold;
+font-size: 28px;
+color: #d6336c;
+text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+}
+
+@keyframes float{
+0%{
+transform: translateY(0) scale(1);
+opacity: 1;
+}
+100%{
+transform: translateY(-900px) scale(1.5);
+opacity: 0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Mawa... 💕<br>Will You Be My Valentine?</h1>
+
+<img id="main-image" src="https://media1.giphy.com/media/v1.Y2lkPTZjMDliOTUyMmticjRvdW95Yzh0MGhxcmhpbXJ3bnoxNzMycjAwbjJsODk1ZXR4bCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MqbZjCY1ghSAo/giphy.gif">
+
+<br>
+
+<button id="yes">Yes 💖</button>
+<button id="no">No 😈</button>
+
+<div id="result"></div>
+
+<script>
+
+let noButton = document.getElementById("no");
+let yesButton = document.getElementById("yes");
+let result = document.getElementById("result");
+let mainImage = document.getElementById("main-image");
+let attempts = 0;
+
+// Updated phrases to only include Yay and celebration emojis
+const yayPhrases = ["Yayyy! 🎉", "yay! 🥳", "Yayyy!", "🎉", "🥳", "YAYYY! 🎉🥳"];
+
+noButton.addEventListener("mouseover", function() {
+attempts++;
+if(attempts <= 3){
+let x = Math.random() * (window.innerWidth - 100);
+let y = Math.random() * (window.innerHeight - 50);
+noButton.style.left = x + "px";
+noButton.style.top = y + "px";
+} else {
+result.innerHTML = "<img src='https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyZndjYmpsMGU4MXQ4cWlzOTZqNXg1azZ6bWdwYXR1ZGVrbjc1dXM0ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/eKrgVyZ7zLvJrgZNZn/giphy.gif'>";
+noButton.style.display = "none";
+mainImage.style.display = "none";
+createNoEmojis(); // Triggers the 🫩 emojis when No disappears
+}
+});
+
+yesButton.addEventListener("click", function() {
+result.innerHTML = "<img src='https://media3.giphy.com/media/v1.Y2lkPTZjMDliOTUyZDdyMm14bmhrNjF2emo4ajJnZXgwOXl2cDYwdDR5OWN4OWU3aW01NSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/5GdhgaBpA3oCA/giphy.gif'>";
+mainImage.style.display = "none";
+yesButton.style.display = "none";
+noButton.style.display = "none";
+createHearts();
+createPopups();
+});
+
+function createHearts(){
+for(let i=0; i<40; i++){
+let heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML = "❤";
+heart.style.left = Math.random() * window.innerWidth + "px";
+heart.style.top = (Math.random() * 400 + 400) + "px";
+heart.style.animationDelay = Math.random() * 2 + "s";
+document.body.appendChild(heart);
+}
+}
+
+function createPopups(){
+for(let i=0; i<30; i++){
+let text = document.createElement("div");
+text.classList.add("popup-text");
+text.innerHTML = yayPhrases[Math.floor(Math.random() * yayPhrases.length)];
+text.style.left = Math.random() * (window.innerWidth - 100) + "px";
+text.style.top = (Math.random() * 500 + 300) + "px";
+text.style.animationDelay = Math.random() * 3 + "s";
+document.body.appendChild(text);
+}
+}
+
+function createNoEmojis(){
+for(let i=0; i<30; i++){
+let emoji = document.createElement("div");
+emoji.classList.add("popup-text");
+emoji.innerHTML = "🫩";
+emoji.style.left = Math.random() * window.innerWidth + "px";
+emoji.style.top = (Math.random() * 500 + 300) + "px";
+emoji.style.animationDelay = Math.random() * 3 + "s";
+document.body.appendChild(emoji);
+}
+}
+
+</script>
+
+</body>
+</html>
